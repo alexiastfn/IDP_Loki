@@ -14,7 +14,7 @@ ingester:
   lifecycler:
     ring:
       kvstore:
-        store: inmemory
+        store: memberlist
       replication_factor: 1
   chunk_idle_period: 5m
   chunk_retain_period: 30s
@@ -43,3 +43,7 @@ limits_config:
 table_manager:
   retention_deletes_enabled: true
   retention_period: 168h
+
+memberlist:
+  join_members:
+    - loki_idp
