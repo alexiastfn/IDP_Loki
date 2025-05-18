@@ -46,4 +46,4 @@ table_manager:
 
 memberlist:
   join_members:
-    - loki_idp
+    - tasks.loki_idp
