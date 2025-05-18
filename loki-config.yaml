@@ -1,24 +1,18 @@
 auth_enabled: false
 
-target: all
-
-common:
-  path_prefix: /loki
-
 server:
   http_listen_port: 3100
   grpc_listen_port: 9095
   log_level: warn
 
 ingester:
-  lifecycler:
-    ring:
-      kvstore:
-        store: memberlist
-      replication_factor: 2
-    join_after: 30s
   chunk_idle_period: 5m
   chunk_retain_period: 30s
+  lifecycler:
+    ring:
+      replication_factor: 1
+      kvstore:
+        store: inmemory
 
 schema_config:
   configs:
@@ -47,7 +41,3 @@ limits_config:
 table_manager:
   retention_deletes_enabled: true
   retention_period: 168h
-
-memberlist:
-  join_members:
-    - tasks.idp_stack_loki_idp
