@@ -50,4 +50,4 @@ table_manager:
 
 memberlist:
   join_members:
-    - tasks.loki_idp
+    - tasks.idp_stack_loki_idp
